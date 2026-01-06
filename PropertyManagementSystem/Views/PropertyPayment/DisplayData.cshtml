@@ -1,0 +1,93 @@
+﻿
+@model PropertyManagementSystem.Models.PropertyPaymentViewModel
+
+<h2>Search Property and Payment Details</h2>
+
+<form method="post" asp-action="DisplayData" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="searchName" class="form-control" placeholder="Enter Buyer Name" />
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+    @if (ViewBag.Message != null)
+    {
+        <p class="text-danger mt-2">@ViewBag.Message</p>
+    }
+</form>
+
+
+<div class="cv-style">
+   
+
+    <div class="print-btn mb-4">
+        <button onclick="window.print()" class="btn btn-success">Print Details</button>
+       
+    </div>
+
+    <div class="section">
+        
+        @if (Model != null && Model.Property != null)
+        {
+            <h3>Property Information</h3>
+            <table class="table table-bordered">
+                <tr><th>Buyer Name</th><td>@Model.Property.BuyerName</td></tr>
+                <tr><th>Property Name</th><td>@Model.Property.PropertyName</td></tr>
+                <tr><th>Price</th><td>@Model.Property.Price</td></tr>
+                <tr><th>Area Size</th><td>@Model.Property.AreaSizeSqFt</td></tr>
+                <tr><th>Bedrooms</th><td>@Model.Property.Bedrooms</td></tr>
+                <tr><th>Purchase Date</th><td>@Model.Property.PurchaseDate.ToString()</td></tr>
+                <tr><th>Description</th><td>@Model.Property.Description</td></tr>
+            </table>
+        }
+       
+    </div>
+
+    <div class="section">
+       
+        @if (Model != null && Model.Payment != null)
+        {
+            <h3>Payment Information</h3>
+            <table class="table table-bordered">
+                <tr><th>Buyer Name</th><td>@Model.Payment.BuyerName</td></tr>
+                <tr><th>Total Amount</th><td>@Model.Payment.TotalAmount</td></tr>
+                <tr><th>Reference</th><td>@Model.Payment.Reference</td></tr>
+                <tr><th>Payment Method</th><td>@Model.Payment.PaymentMethod</td></tr>
+                <tr><th>Payment Date</th><td>@Model.Payment.PaymentDate.ToString()</td></tr>
+                <tr><th>Uploaded Document Path</th><td>@Model.Payment.UploadedDocumentPath</td></tr>
+            </table>
+        }
+    
+    </div>
+</div>
+
+<style>
+    /* Print buttons ko print mein hide karein */
+    @@media print {
+        .print-btn, .mb-4 {
+            display: none;
+        }
+    }
+
+    .cv-style {
+        font-family: Arial, sans-serif;
+        padding: 10px;
+       
+    }
+
+        .cv-style h2 {
+            text-align: center;
+        }
+
+        .cv-style .section {
+            margin-bottom: 20px;
+        }
+
+        .cv-style table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cv-style th, td {
+            padding: 10px;
+            text-align: left;
+        }
+</style>

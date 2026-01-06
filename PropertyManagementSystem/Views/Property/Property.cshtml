@@ -1,0 +1,100 @@
+﻿@model PropertyManagementSystem.Models.Property
+
+<h2>Add Property</h2>
+
+<form asp-action="Property" method="post">
+
+
+    <div class="row">
+
+
+        <div class="col-md-6 mb-3">
+            <label>Buyer Name</label>
+            <input asp-for="BuyerName" class="form-control"/>
+            
+            <span asp-validation-for="BuyerName" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Buyer CNIC</label>
+            <input asp-for="BuyerCNIC" class="form-control"/>
+           
+            <span asp-validation-for="BuyerCNIC" class="text-danger"></span>
+        </div>
+
+
+        <div class="col-md-6 mb-3">
+            <label>Property Name</label>
+            <input asp-for="PropertyName" class="form-control"/>
+            
+            <span asp-validation-for="PropertyName" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Location</label>
+            <input asp-for="Location" class="form-control"/>
+            
+            <span asp-validation-for="Location" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label>Price</label>
+            <input asp-for="Price" class="form-control"/>
+            
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label>Area Size (Sq. Ft.)</label>
+            <input asp-for="AreaSizeSqFt" class="form-control"/>
+            
+            <span asp-validation-for="AreaSizeSqFt" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label>Property Type</label>
+            <select asp-for="PropertyType" class="form-control form-select ">
+                <option value="">Select Type</option>
+                <option>House</option>
+                <option>Plot</option>
+                <option>Shop</option>
+                <option>Flat</option>
+            </select>
+            
+            <span asp-validation-for="PropertyType" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Bedrooms</label>
+            <input asp-for="Bedrooms" class="form-control"/>
+            
+            <span asp-validation-for="Bedrooms" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Bathrooms</label>
+            <input asp-for="Bathrooms" class="form-control"/>
+            
+            <span asp-validation-for="Bathrooms" class="text-danger"></span>
+           
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Purchase Date</label>
+            <input asp-for="PurchaseDate" class="form-control" type="date" />
+
+            <span asp-validation-for="PurchaseDate" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-12 mb-3">
+            <label>Description</label>
+            <textarea asp-for="Description" class="form-control " rows="5" ></textarea>
+            
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Property</button>
+</form>

@@ -1,0 +1,44 @@
+﻿@model IEnumerable<PropertyManagementSystem.Models.Payment>
+
+<h2>Payment List</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Buyer Name</th>
+            <th>Buyer CNIC</th>
+            <th>Total Amount</th>
+            <th>Payment Method</th>
+            <th>Reference</th>
+            <th>Payment Date</th> 
+            <th>Document</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var payment in Model)
+        {
+            <tr>
+                <td>@payment.BuyerName</td>
+                <td>@payment.BuyerCNIC</td>
+                <td>@payment.TotalAmount</td>
+                <td>@payment.PaymentMethod</td>
+                <td>@payment.Reference</td>
+                <td>@payment.PaymentDate.ToString()</td>  
+              
+
+                <td>
+                    @if (!string.IsNullOrEmpty(payment.UploadedDocumentPath))
+                    {
+                        <a href="@Url.Content("~/documents/" + payment.UploadedDocumentPath)" target="_blank" class="btn btn-success">View Document</a>
+                    }
+                    else
+                    {
+                        <span>No Document</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+ <a href="@Url.Action("Payment", "Payment")" class="btn btn-primary">Add New Payment</a> 

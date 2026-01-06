@@ -1,0 +1,138 @@
+﻿@*  @model PropertyManagementSystem.Models.Payment
+
+<h2>Add Payment</h2>
+
+<form asp-action="Payment" method="post">
+
+
+    <div class="row">
+
+        <div class="col-md-6 mb-3">
+            <label>Buyer Name</label>
+            <input asp-for="BuyerName" class="form-control"/>
+            
+            <span asp-validation-for="BuyerName" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Buyer CNIC</label>
+            <input asp-for="BuyerCNIC" class="form-control"/>
+           
+            <span asp-validation-for="BuyerCNIC" class="text-danger"></span>
+        </div>
+
+     
+        <div class="col-md-6 mb-3">
+            <label>Total Amount</label>
+            <input asp-for="TotalAmount" class="form-control"/>
+            
+            <span asp-validation-for="TotalAmount" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Payment Method</label>
+            <select asp-for="PaymentMethod" class="form-control form-select">
+                
+                <option value="">Select Method</option>
+                <option>Cash</option>
+                <option>Bank Transfer</option>
+                <option>Cheque</option>
+                
+            </select>
+            
+            <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Reference</label>
+             <input asp-for="Reference" class="form-control"/>                    
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Payment Date</label>
+            <input asp-for="PaymentDate" class="form-control" type="date"/>
+            
+            <span asp-validation-for="PaymentDate" class="text-danger"></span>
+        </div>
+
+
+        <!-- Upload Document -->
+        <div class="col-md-6 mb-3">
+            <label>Upload Document (PDF or Image)</label>
+            <input type="file" class="form-control" name="UploadedDocument" accept=".pdf,.jpg,.jpeg,.png" />
+            
+        </div>
+
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Payment</button>
+</form>
+ 
+
+ *@
+
+
+@model PropertyManagementSystem.Models.Payment
+
+<h2>Add Payment</h2>
+
+<form asp-action="Payment" method="post" enctype="multipart/form-data">
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label>Buyer Name</label>
+            <input asp-for="BuyerName" class="form-control" />
+            <span asp-validation-for="BuyerName" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Buyer CNIC</label>
+            <input asp-for="BuyerCNIC" class="form-control" />
+            <span asp-validation-for="BuyerCNIC" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Total Amount</label>
+            <input asp-for="TotalAmount" class="form-control" />
+            <span asp-validation-for="TotalAmount" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Payment Method</label>
+            <select asp-for="PaymentMethod" class="form-control form-select">
+                <option value="">Select Method</option>
+                <option>Cash</option>
+                <option>Bank Transfer</option>
+                <option>Cheque</option>
+            </select>
+            <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Reference</label>
+            <input asp-for="Reference" class="form-control" />
+            <span asp-validation-for="Reference" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Payment Date</label>
+            <input asp-for="PaymentDate" class="form-control" type="date" />
+            <span asp-validation-for="PaymentDate" class="text-danger"></span>
+        </div>
+
+        <!-- Upload Document -->
+        <div class="col-md-6 mb-3">
+            <label>Upload Document (PDF or Image)</label>
+            <input type="file" class="form-control" name="UploadedDocument" accept=".pdf,.jpg,.jpeg,.png" />
+         
+        </div>
+
+       
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Payment</button>
+</form>
